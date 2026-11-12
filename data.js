@@ -1,0 +1,102 @@
+// 終電逃した、傘で飛んで帰る（umbrella-home）の文言とデータ。仕様の正本: ~/Desktop/claudecode/ideas/umbrella-home.md
+const UH_DATA = {
+  MISSES: 2,
+  M: 30,            // 1m = 30（世界の単位）
+  HOME_M: 1000,     // 家までの距離（m）
+  // 建物の種類。h は屋上の高さの目安、col は壁の色、sign は看板の文字
+  KINDS: {
+    office: { col: '#3b4250', win: '#ffe7a8', sign: null },
+    mansion: { col: '#4a4540', win: '#ffd88a', sign: null },
+    ramen: { col: '#4b3a33', win: '#ffcf8a', sign: { ja: 'ラーメン', en: 'RAMEN' }, signCol: '#c8322a' },
+    snack: { col: '#3d3448', win: '#ff9ac0', sign: { ja: 'スナック', en: 'SNACK' }, signCol: '#8a3a8a' },
+    karaoke: { col: '#2f3c4a', win: '#9fe0ff', sign: { ja: 'カラオケ', en: 'KARAOKE' }, signCol: '#1f6fae' },
+    laundry: { col: '#3a4644', win: '#e0f4ff', sign: { ja: 'コインランドリー', en: 'LAUNDRY' }, signCol: '#2a7a6a' },
+    sento: { col: '#45403a', win: '#ffd88a', sign: { ja: 'ゆ', en: 'BATH' }, signCol: '#2a4a8a' },
+    clinic: { col: '#3c4448', win: '#e8f0ff', sign: { ja: '整骨院', en: 'CLINIC' }, signCol: '#3a6a3a' },
+  },
+  // 家族の一言（結果）。帰れた時と帰れなかった時
+  HOME_LINES: [
+    { if: 'wig', ja: 'その髪どうしたの', en: 'What happened to your hair?' },
+    { if: 'wet', ja: 'びしょびしょやん。玄関で脱いで', en: 'You are soaked. Strip at the door.' },
+    { if: 'clean', ja: '早っ。電車あったん？', en: 'That was fast. Was there a train?' },
+    { if: 'soft', ja: '屋根から音したけど、あなた？', en: 'Was that you on the roof?' },
+    { if: 'any', ja: 'おかえり。玄関から入って', en: 'Welcome home. Use the door.' },
+  ],
+  FAIL_LINES: [
+    { m: 0, ja: '駅前のネカフェ泊まりなよ', en: 'Just sleep at the net cafe.' },
+    { m: 120, ja: 'タクシー代は出さんよ', en: 'I am not paying for a taxi.' },
+    { m: 350, ja: '先に寝るね。鍵しめとく', en: 'Going to bed. Locking up.' },
+    { m: 650, ja: 'そこからなら歩けるやろ', en: 'You can walk from there.' },
+    { m: 880, ja: '窓から見えてるよ', en: 'I can see you from the window.' },
+  ],
+  // 称号（m のしきい値）
+  RANKS: [
+    { min: 0, ja: '駅から出られなかった', en: 'Never left the station' },
+    { min: 60, ja: 'ずぶ濡れの通勤者', en: 'Soaked commuter' },
+    { min: 200, ja: '屋上の通りすがり', en: 'Rooftop passer-by' },
+    { min: 400, ja: '傘一本の渡り鳥', en: 'One-umbrella migrant' },
+    { min: 650, ja: '嵐の帰宅部', en: 'Storm commuter club' },
+    { min: 850, ja: 'あと一歩の人', en: 'So close to home' },
+    { min: 1000, ja: '傘で帰宅した人', en: 'Got home by umbrella' },
+  ],
+  TXT: {
+    ja: {
+      title: ['終電逃した。', '傘で飛んで帰る'], sub: '嵐の夜、ビルの屋上から屋上へ。', start: '傘で帰る', how: '遊び方', lang: 'English',
+      board: ['終電', '0:42', '発車しました'], loading: '傘を開いています', best: m => `自己ベスト ${m}m`,
+      tutT: '長押しで傘をひらく', tutM: '長押し（スペース）で傘をひらく',
+      howH: '遊び方',
+      howList: [
+        '<b>押している間だけ、傘がひらく。</b>ひらくとふわっと浮いてゆっくり落ち、風に流される。はなすとストンと落ちる。',
+        '<b>屋上と屋上の間に落ちる・強く着地する、で1ミス。</b>着地の直前にひらくと衝撃が消える。2ミスで終わり。',
+        '<b>向かい風の突風は、傘が裏返る。</b>洗濯物や旗が急にこっちへなびいたら一度とじる。裏返ったら、はなして押し直す。',
+        '雨の向きと旗で風が読める。追い風はひらいて乗る。湯気の上でひらくと高く上がる。家まで 1,000m。',
+      ],
+      close: 'とじる', again: 'もう一回', save: '画像を保存', post: 'Xでポスト',
+      toHome: '家まで', m: 'm', ken: n => `${n}軒目`,
+      pFall: '落ちた', pHard: 'ぐきっ', pWall: 'べちゃ', pFlip: '裏返った', pSoft: 'ふわっ', pLeft: '終電、行った', pGust: '突風はとじる', pVent: '湯気の上でひらく',
+      pShirt: 'シャツがからまった', pWig: 'カツラが乗った', pHome: 'ただいま',
+      resTo: m => `家まで あと${m}m`, resHome: '帰宅', resWet: w => `ずぶ濡れ ${w}%`, resFrom: '妻',
+      postText: (m, r, home) => home ? `終電を逃して、傘で飛んで家に帰れた。「${r}」 #傘で飛んで帰る #ひまつぶし横丁` : `終電を逃して傘で飛んだ。家まであと${m}m。「${r}」 #傘で飛んで帰る #ひまつぶし横丁`,
+      cardTitle: '終電逃した。傘で飛んで帰る',
+      where: { station: '駅の屋上', office: 'オフィスビルの裏', mansion: 'マンションの駐輪場', ramen: 'ラーメン屋の裏', snack: 'スナックの前', karaoke: 'カラオケの裏', laundry: 'コインランドリーの前', sento: '銭湯の裏', clinic: '整骨院の前', home: '家の前' },
+      say: {
+        start: ['終電が…', 'まあ、飛ぶか'],
+        fall: ['うわっ', 'ああー', 'ちょっ'],
+        bin: ['ゴミ箱やん', 'くさっ'],
+        land: ['よし', 'セーフ', 'ふう'],
+        rival: ['あんたもか', 'お先に'],
+        granny: ['こんばんは', '濡れるよ'],
+        cat: ['にゃ'],
+      },
+    },
+    en: {
+      title: ['Missed the last train.', 'Umbrella Home'], sub: 'A stormy night. Roof to roof, all the way home.', start: 'Fly home', how: 'How to play', lang: '日本語',
+      board: ['LAST', '0:42', 'DEPARTED'], loading: 'Opening the umbrella', best: m => `Best ${m}m`,
+      tutT: 'Hold to open the umbrella', tutM: 'Hold (Space) to open the umbrella',
+      howH: 'How to play',
+      howList: [
+        '<b>Hold to open the umbrella.</b> Open, you float down slowly and drift with the wind. Let go and you drop like a stone.',
+        '<b>Falling between roofs or landing too hard is a miss.</b> Open right before you land to kill the impact. Two misses and it is over.',
+        '<b>A head-on gust flips the umbrella.</b> If the laundry and flags suddenly blow toward you, close it. If it flips, let go and hold again.',
+        'Rain and flags show the wind. Ride a tailwind with it open. Open over the steam to rise. Home is 1,000m away.',
+      ],
+      close: 'Close', again: 'Again', save: 'Save image', post: 'Post on X',
+      toHome: 'Home', m: 'm', ken: n => `Roof ${n}`,
+      pFall: 'Fell', pHard: 'Ouch', pWall: 'Splat', pFlip: 'Flipped', pSoft: 'Soft', pLeft: 'Last train gone', pGust: 'Close for gusts', pVent: 'Open over steam',
+      pShirt: 'Shirt on the umbrella', pWig: 'A wig landed', pHome: 'Home',
+      resTo: m => `${m}m from home`, resHome: 'Home', resWet: w => `Soaked ${w}%`, resFrom: 'Wife',
+      postText: (m, r, home) => home ? `Missed the last train and flew home by umbrella. "${r}" #UmbrellaHome` : `Missed the last train and flew by umbrella. ${m}m from home. "${r}" #UmbrellaHome`,
+      cardTitle: 'Umbrella Home',
+      where: { station: 'Station roof', office: 'Behind an office', mansion: 'Bike lot', ramen: 'Behind the ramen shop', snack: 'Outside a bar', karaoke: 'Behind karaoke', laundry: 'Laundromat', sento: 'Behind the bathhouse', clinic: 'Outside a clinic', home: 'Outside home' },
+      say: {
+        start: ['The train...', 'Guess I fly'],
+        fall: ['Whoa', 'Aaah', 'Wait'],
+        bin: ['A trash can', 'Gross'],
+        land: ['Nice', 'Safe', 'Phew'],
+        rival: ['You too?', 'After you'],
+        granny: ['Evening', 'You will get wet'],
+        cat: ['Meow'],
+      },
+    },
+  },
+}

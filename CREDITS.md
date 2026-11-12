@@ -1,0 +1,30 @@
+- snd/amb_rain.mp3: File:Rain_and_thunder.ogg (雨だけの10秒) / Caesar / Public domain
+- snd/amb_wind.mp3: Wind / IgnasD / CC0
+- snd/thunder.mp3: 100 CC0 SFX #2 / rubberduck / CC0
+- snd/swish1.mp3: Swishes Sound Pack / artisticdude / CC0
+- snd/swish2.mp3: Swishes Sound Pack / artisticdude / CC0
+- snd/swish3.mp3: Swishes Sound Pack / artisticdude / CC0
+- snd/cloth1.mp3: 50 RPG sound effects / Kenney / CC0
+- snd/cloth2.mp3: 50 RPG sound effects / Kenney / CC0
+- snd/cloth3.mp3: 50 RPG sound effects / Kenney / CC0
+- snd/crinkle1.mp3, snd/crinkle2.mp3（0.45秒ずつ切り出し）: File:Cereal raisin bran.ogg / chocoholic / Public domain
+- snd/step1.mp3: 100 CC0 SFX #2 / rubberduck / CC0
+- snd/step2.mp3: 100 CC0 SFX #2 / rubberduck / CC0
+- snd/step3.mp3: 100 CC0 SFX #2 / rubberduck / CC0
+- snd/grunt1.mp3: Little Grunts / crueltyinc / CC0
+- snd/grunt2.mp3: Little Grunts / crueltyinc / CC0
+- snd/grunt3.mp3: Little Grunts / crueltyinc / CC0
+- snd/cat.mp3: Cat Purr & Meow / Kerzoven / CC0
+- snd/crow.mp3: Crow / fvcalderan / CC0
+- snd/sms.mp3: File:Segnale_audio_di_arrivo_SMS.ogg (先頭) / Pracchia-78 / Public domain
+- snd/jgood.mp3: 85 Short music jingles / Kenney / CC0
+- snd/jmeh.mp3: 85 Short music jingles / Kenney / CC0
+- snd/jrare.mp3: 85 Short music jingles / Kenney / CC0
+- snd/bgm.mp3: Japanese Lofi HipHop Track / pickentcode / CC0
+- snd/click.mp3: Interface Sounds / Kenney / CC0
+- snd/land1.mp3: 75 CC0 breaking / falling / hit sfx / rubberduck / CC0
+- snd/land2.mp3: 75 CC0 breaking / falling / hit sfx / rubberduck / CC0
+- snd/hard1.mp3: 75 CC0 breaking / falling / hit sfx / rubberduck / CC0
+- snd/hard2.mp3: 75 CC0 breaking / falling / hit sfx / rubberduck / CC0
+- snd/bin1.mp3: 75 CC0 breaking / falling / hit sfx / rubberduck / CC0
+- snd/bin2.mp3: 75 CC0 breaking / falling / hit sfx / rubberduck / CC0

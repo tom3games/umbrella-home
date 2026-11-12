@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<script id="ghMove">if(location.hostname==='tom3games.github.io'){location.replace('https://tom3games.com/play/umbrella-home/'+location.search+location.hash)}</script>
+<link rel="canonical" href="https://tom3games.com/play/umbrella-home/">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>終電逃した。傘で飛んで帰る｜傘で飛ぶ無料ゲーム</title>
+<meta name="description" content="終電を逃したサラリーマンが、ビニール傘ひとつで嵐の夜の屋上を飛んで家まで帰る。押している間だけ傘がひらく。着地の直前にひらく、追い風に乗る、突風の前にとじる。家まで1,000m、2回落ちたら終わり。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="終電逃した。傘で飛んで帰る">
+<meta property="og:description" content="ビニール傘ひとつで嵐の屋上を飛んで帰る。押している間だけ傘がひらく。家まで1,000m。">
+<meta property="og:image" content="https://tom3games.com/play/umbrella-home/og.png?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://tom3games.com/play/umbrella-home/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1020">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+:root{--night:#0b1020;--ink:#12141a;--paper:#f4f6f8;--blue:#1d5aa8;--led:#ff9a2a;--soft:#9aa3b8;
+  --go:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;--dot:"DotGothic16",monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--night)}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;font-family:var(--go);color:var(--paper);overflow:hidden;height:100svh;background:var(--night)}
+button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.view{position:fixed;inset:0;height:100svh;overflow:hidden;z-index:2;background:var(--night)}
+.wrap{position:relative;height:100%;max-width:480px;margin:0 auto}
+
+#loading{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:var(--night);transition:opacity .35s}
+#loading svg{width:90px;height:90px}
+#loading .cn{transform-origin:45px 50px;animation:op 1.4s ease-in-out infinite}
+@keyframes op{0%,100%{transform:scaleX(.18)}50%{transform:scaleX(1)}}
+#loading .rn{animation:rn .7s linear infinite}
+@keyframes rn{from{transform:translate(4px,-14px)}to{transform:translate(-4px,14px)}}
+#loading p{font-size:15px;font-weight:700;color:var(--soft);letter-spacing:.06em}
+#loadBar{width:140px;height:4px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}
+#loadBar i{display:block;height:100%;width:0;background:var(--led);transition:width .2s}
+
+/* タイトル: 駅名標と発車標 */
+#vTitle{background:radial-gradient(120% 70% at 50% 100%,#3a3140 0%,#1a2236 50%,#0b1020 100%)}
+#vTitle .wrap{display:flex;flex-direction:column;padding:calc(18px + env(safe-area-inset-top)) 16px calc(12px + calc(env(safe-area-inset-bottom) + var(--inapp-bot,0px)))}
+#sign{background:var(--paper);color:#1a2a4a;border-radius:4px;padding:12px 14px 0;box-shadow:0 0 30px rgba(220,230,255,.18);transform:rotate(-1deg)}
+#tH1{font-size:min(5.4vw,22px);font-weight:700;letter-spacing:.08em}
+#tH2{font-size:min(10.6vw,46px,6.2svh);font-weight:900;line-height:1.1;letter-spacing:.02em;margin-top:2px}
+#sign .bar{height:9px;background:var(--blue);margin:10px -14px 0;border-radius:0 0 4px 4px}
+#tSub{margin-top:12px;font-size:15px;font-weight:500;color:#c8d0e0}
+#tArtBox{flex:1;min-height:0;position:relative}
+#tArt{position:absolute;inset:0;width:100%;height:100%}
+#board{display:flex;gap:10px;align-items:baseline;justify-content:center;background:#0a0a0c;border:2px solid #2a2c34;border-radius:4px;padding:6px 10px;font-family:var(--dot);color:var(--led);font-size:17px;text-shadow:0 0 6px rgba(255,154,42,.6);margin-bottom:8px}
+#board #bd3{animation:blink 1.2s steps(1) infinite}
+@keyframes blink{50%{opacity:.25}}
+#tBest{font-size:14px;font-weight:700;min-height:18px;text-align:center;margin-bottom:6px;color:#ffd34d}
+/* 一番押してほしいボタン = ビニール傘の柄を握る */
+#bStart{align-self:center;display:flex;align-items:center;gap:10px;justify-content:center;width:min(76vw,300px);height:62px;background:linear-gradient(#f4f8fc,#d8e2ec);color:#1a2a4a;border-radius:31px;font-size:22px;font-weight:900;letter-spacing:.12em;box-shadow:0 5px 0 #7a8aa0,0 0 24px rgba(220,230,255,.25)}
+#bStart:active{transform:translateY(4px);box-shadow:0 1px 0 #7a8aa0}
+#bStart svg{width:30px;height:30px}
+.tLinks{display:flex;gap:16px;justify-content:center;margin-top:10px;align-items:center}
+.tLinks button{min-height:44px;padding:0 8px;font-size:15px;font-weight:700;color:var(--soft)}
+.ico{width:22px;height:22px;fill:none;stroke:var(--soft);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* 遊ぶ */
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#hud{position:absolute;left:0;right:0;top:0;z-index:5;pointer-events:none;padding:calc(10px + env(safe-area-inset-top)) 12px 0 12px;display:flex;justify-content:space-between;align-items:flex-start}
+/* 地図アプリの案内の帯 */
+#hL{background:rgba(20,24,36,.82);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:6px 12px 7px;display:flex;flex-direction:column;gap:1px}
+#hL0{font-size:12px;font-weight:700;color:var(--soft)}
+#hRow{display:flex;align-items:baseline;gap:3px}
+#hN{font-size:34px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+#hU{font-size:16px;font-weight:700}
+#hK{font-size:12px;font-weight:700;color:var(--soft);margin-top:2px}
+#hX{display:flex;gap:6px;margin-top:5px}
+#hX i{display:block;width:22px;height:22px}
+#hX svg{width:22px;height:22px;fill:rgba(225,238,250,.55);stroke:#fff;stroke-width:1.4;stroke-linejoin:round}
+#hX i.on svg{fill:none;stroke:#ff6a5a;transform:rotate(180deg)}
+#bMute2{width:44px;height:44px;display:flex;align-items:center;justify-content:center;pointer-events:auto}
+#bub{position:absolute;z-index:8;max-width:60%;background:#f4f6f8;color:var(--ink);border-radius:12px;padding:3px 10px 4px;font-size:15px;font-weight:700;line-height:1.3;width:max-content;pointer-events:none;opacity:0;transition:opacity .12s;transform:translate(-50%,-100%)}
+#bub.on{opacity:1}
+#pop{position:absolute;z-index:6;color:#f4f6f8;-webkit-text-stroke:6px #0b1020;paint-order:stroke fill;left:50%;top:27%;transform:translate(-50%,-50%);font-size:30px;font-weight:900;white-space:nowrap;pointer-events:none;opacity:0}
+#pop.on{animation:pop 1.3s ease-out forwards}
+#pop.bad{color:#ff8a7a}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,-30%)}12%{opacity:1;transform:translate(-50%,-50%)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-64%)}}
+#tut{position:absolute;left:0;right:0;bottom:calc(26px + calc(env(safe-area-inset-bottom) + var(--inapp-bot,0px)));z-index:6;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;transition:opacity .4s}
+#tut svg{width:70px;height:70px}
+#tut .hand{animation:press 1.4s ease-in-out infinite;transform-origin:35px 60px}
+#tut .ring{animation:ring 1.4s ease-out infinite;transform-origin:35px 18px}
+@keyframes press{0%,100%{transform:translateY(-6px)}30%,80%{transform:translateY(0)}}
+@keyframes ring{0%,25%{opacity:0;transform:scale(.4)}40%{opacity:.9}100%{opacity:0;transform:scale(1.4)}}
+#tut p{font-size:15px;font-weight:700;background:rgba(11,16,32,.8);padding:3px 12px;border-radius:8px}
+
+/* 結果 */
+#vEnd .wrap{display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 14px calc(8px + calc(env(safe-area-inset-bottom) + var(--inapp-bot,0px)))}
+#resBox{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+#res{max-width:100%;max-height:100%;aspect-ratio:4/5;border-radius:22px;box-shadow:0 0 0 6px #1c1e24,0 0 0 8px #3a3c44}
+#res.in{animation:resIn .5s ease-out}
+@keyframes resIn{from{transform:translateY(24px);opacity:0}to{opacity:1}}
+.endBtns{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:12px}
+.endBtns .row{display:flex;gap:10px;justify-content:center;width:100%}
+.endBtns .row button{min-height:44px;padding:0 16px;font-size:15px;font-weight:700;color:var(--paper);border:1.5px solid rgba(255,255,255,.35);border-radius:22px}
+#bAgain{width:min(70vw,260px);height:54px;background:linear-gradient(#f4f8fc,#d8e2ec);color:#1a2a4a;border-radius:27px;box-shadow:0 4px 0 #7a8aa0;font-size:20px;font-weight:900;letter-spacing:.1em}
+#bAgain:active{transform:translateY(3px);box-shadow:0 1px 0 #7a8aa0}
+
+/* 遊び方（駅の掲示） */
+.ovl{position:fixed;inset:0;z-index:80;background:rgba(5,8,16,.6);display:flex;align-items:center;justify-content:center;padding:16px}
+.ovl .in{position:relative;width:min(100%,420px);max-height:calc(100svh - 32px);overflow:auto;padding:18px 18px 14px;background:var(--paper);color:var(--ink);border-radius:6px;border-top:9px solid var(--blue)}
+.ovl h3{font-size:21px;font-weight:900;margin-bottom:10px}
+.ovl ol{padding-left:1.2em;display:flex;flex-direction:column;gap:9px;font-size:15px;font-weight:500;line-height:1.6}
+.ovl ol b{font-weight:900;color:#1a2a4a}
+.ovl small{display:block;margin-top:12px;font-size:11px;line-height:1.5;color:#5a6070}
+.ovl .close{display:block;margin:12px auto 0;min-height:44px;padding:0 26px;font-size:16px;font-weight:700;border:2px solid #1a2a4a;border-radius:22px;color:#1a2a4a}
+@media (max-height:700px){#tH2{font-size:min(9.4vw,38px,6svh)}#bStart{height:54px}.tLinks{margin-top:2px}#hN{font-size:28px}.ovl ol{font-size:14px;gap:6px}#bAgain{height:48px}#tSub{margin-top:8px;font-size:14px}#board{font-size:15px;padding:4px 8px}}
+</style>
+</head>
+<body>
+<div id="loading"><svg viewBox="0 0 90 90" aria-hidden="true"><g class="rn" stroke="#9aa3b8" stroke-width="2" stroke-linecap="round"><path d="M14 10l-4 10M34 4l-4 10M58 8l-4 10M78 14l-4 10M22 30l-4 10M70 34l-4 10"/></g><g class="cn"><path d="M8 52Q45 8 82 52Q72 46 63 52Q54 46 45 52Q36 46 27 52Q18 46 8 52Z" fill="rgba(225,238,250,.45)" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></g><path d="M45 52v22a5 5 0 0 1-10 0" stroke="#f0f0f0" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg><p id="loadTxt">傘を開いています</p><div id="loadBar"><i></i></div></div>
+
+<main id="vTitle" class="view">
+  <div class="wrap">
+    <div id="sign"><p id="tH1"></p><h1 id="tH2"></h1><div class="bar"></div></div>
+    <p id="tSub"></p>
+    <div id="tArtBox"><canvas id="tArt" aria-hidden="true"></canvas></div>
+    <div id="board"><span id="bd1"></span><span id="bd2"></span><span id="bd3"></span></div>
+    <p id="tBest"></p>
+    <button id="bStart"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 15Q15 2 27 15Q23 12 19 15Q15 12 11 15Q7 12 3 15Z" fill="rgba(80,110,150,.25)" stroke="#1a2a4a" stroke-width="1.8" stroke-linejoin="round"/><path d="M15 15v8a3 3 0 0 1-6 0" stroke="#1a2a4a" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span id="bStartT"></span></button>
+    <div class="tLinks"><button id="bHow"></button><button id="bLang"></button><button id="bMute" aria-label="sound"><svg class="ico" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5" style="display:none"/></svg></button></div>
+  </div>
+</main>
+
+<main id="vPlay" class="view" hidden>
+  <div class="wrap">
+  <canvas id="cv"></canvas>
+  <div id="hud">
+    <div id="hL"><span id="hL0"></span><div id="hRow"><span id="hN"></span><span id="hU"></span></div><span id="hK"></span><div id="hX"></div></div>
+    <button id="bMute2" aria-label="sound"><svg class="ico" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5" style="display:none"/></svg></button>
+  </div>
+  <div id="bub"></div>
+  <div id="pop"></div>
+  <div id="tut"><svg viewBox="0 0 70 70" aria-hidden="true"><circle class="ring" cx="35" cy="18" r="14" fill="none" stroke="#fff" stroke-width="2.5"/><g class="hand"><path d="M30 64c-6-6-10-12-8-15 2-2 5 0 7 3V20c0-3 5-3 5 0v14c0-3 5-3 5 0v2c0-3 5-3 5 0v2c0-3 5-3 5 0v10c0 6-3 10-7 12z" fill="#f4f6f8" stroke="#12141a" stroke-width="2.5" stroke-linejoin="round"/></g></svg><p id="tutT"></p></div>
+  </div>
+</main>
+
+<main id="vEnd" class="view" hidden>
+  <div class="wrap">
+    <div id="resBox"><canvas id="res" width="1080" height="1350"></canvas></div>
+    <div class="endBtns">
+      <button id="bAgain"></button>
+      <div class="row"><button id="bSave"></button><button id="bPost"></button></div>
+    </div>
+  </div>
+</main>
+
+<div class="ovl" id="how" hidden><div class="in"><h3 id="howH"></h3><ol id="howBody"></ol><small id="howCred"></small><button class="close" id="howClose"></button></div></div>
+
+<script>
+(function(){
+  var opt={passive:false};
+  ['gesturestart','gesturechange','gestureend'].forEach(function(n){document.addEventListener(n,function(e){e.preventDefault()},opt)});
+  document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},opt);
+  var last=0;document.addEventListener('touchend',function(e){var n=Date.now();if(n-last<300&&!(e.target.closest&&e.target.closest('button,a')))e.preventDefault();last=n},opt);
+  document.addEventListener('dblclick',function(e){e.preventDefault()},opt);
+  window.addEventListener('wheel',function(e){if(e.ctrlKey)e.preventDefault()},opt);
+  window.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&['+','-','=','0',';'].indexOf(e.key)>=0)e.preventDefault()});
+  document.addEventListener('contextmenu',function(e){e.preventDefault()});
+})();
+(function(){
+  var errs=[];
+  window.addEventListener('error',function(e){errs.push((e.message||'error')+' @'+(e.filename||'')+':'+(e.lineno||''))});
+  window.addEventListener('unhandledrejection',function(e){errs.push('reject: '+(e.reason&&e.reason.message||e.reason))});
+  setTimeout(function(){
+    if(window.__jsUp) return;
+    var l=document.getElementById('loading');if(l)l.style.display='none';
+    var d=document.createElement('div');d.style.cssText='position:fixed;inset:auto 8px 8px 8px;z-index:199;background:#fff;color:#b00;font:12px/1.4 monospace;white-space:pre-wrap;padding:10px';
+    d.textContent='起動できませんでした / failed to start\n'+(errs.join('\n')||'(no error captured)')+'\n'+navigator.userAgent;
+    document.body.appendChild(d);
+  },15000);
+})();
+</script>
+<script src="tm.js?v=1" data-game="umbrella-home"></script>
+<script src="sfx.js?v=1"></script>
+<script src="data.js?v=1"></script>
+<script src="game.js?v=1"></script>
+<script src="support.js?v=3" data-ja="缶コーヒー" data-en="a can of coffee"></script>
+</body>
+</html>

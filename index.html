@@ -26,7 +26,7 @@
 html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--night)}
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;font-family:var(--go);color:var(--paper);overflow:hidden;height:100svh;background:var(--night)}
 button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.view{position:fixed;inset:0;height:100svh;overflow:hidden;z-index:2;background:var(--night)}
+.view{position:fixed;inset:0;overflow:hidden;z-index:2;background:var(--night)}
 .wrap{position:relative;height:100%;max-width:480px;margin:0 auto}
 
 #loading{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:var(--night);transition:opacity .35s}
@@ -115,6 +115,11 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .ovl small{display:block;margin-top:12px;font-size:11px;line-height:1.5;color:#5a6070}
 .ovl .close{display:block;margin:12px auto 0;min-height:44px;padding:0 26px;font-size:16px;font-weight:700;border:2px solid #1a2a4a;border-radius:22px;color:#1a2a4a}
 @media (max-height:700px){#tH2{font-size:min(9.4vw,38px,6svh)}#bStart{height:54px}.tLinks{margin-top:2px}#hN{font-size:28px}.ovl ol{font-size:14px;gap:6px}#bAgain{height:48px}#tSub{margin-top:8px;font-size:14px}#board{font-size:15px;padding:4px 8px}}
+.startRow{display:flex;gap:10px;align-items:center;width:100%}
+.startRow>#bStart{flex:1;min-width:0;width:auto}
+#bHow{flex:0 0 56px;width:56px;height:56px;min-height:0;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid currentColor;background:rgba(255,255,255,.14);color:#fff;cursor:pointer}
+#bHow svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-height:720px){#bHow{flex-basis:50px;width:50px;height:50px}}
 </style>
 </head>
 <body>
@@ -127,8 +132,8 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
     <div id="tArtBox"><canvas id="tArt" aria-hidden="true"></canvas></div>
     <div id="board"><span id="bd1"></span><span id="bd2"></span><span id="bd3"></span></div>
     <p id="tBest"></p>
-    <button id="bStart"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 15Q15 2 27 15Q23 12 19 15Q15 12 11 15Q7 12 3 15Z" fill="rgba(80,110,150,.25)" stroke="#1a2a4a" stroke-width="1.8" stroke-linejoin="round"/><path d="M15 15v8a3 3 0 0 1-6 0" stroke="#1a2a4a" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span id="bStartT"></span></button>
-    <div class="tLinks"><button id="bHow"></button><button id="bLang"></button><button id="bMute" aria-label="sound"><svg class="ico" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5" style="display:none"/></svg></button></div>
+    <div class="startRow"><button id="bStart"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 15Q15 2 27 15Q23 12 19 15Q15 12 11 15Q7 12 3 15Z" fill="rgba(80,110,150,.25)" stroke="#1a2a4a" stroke-width="1.8" stroke-linejoin="round"/><path d="M15 15v8a3 3 0 0 1-6 0" stroke="#1a2a4a" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span id="bStartT"></span></button><button id="bHow" aria-label="遊び方"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg></button></div>
+    <div class="tLinks"><button id="bLang"></button><button id="bMute" aria-label="sound"><svg class="ico" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5" style="display:none"/></svg></button></div>
   </div>
 </main>
 
@@ -183,7 +188,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 <script src="tm.js?v=1" data-game="umbrella-home"></script>
 <script src="sfx.js?v=1"></script>
 <script src="data.js?v=1"></script>
-<script src="game.js?v=2"></script>
+<script src="game.js?v=3"></script>
 <script src="support.js?v=4" data-ja="缶コーヒー" data-en="a can of coffee"></script>
 </body>
 </html>

@@ -871,7 +871,7 @@ function applyLang() {
   const t = T()
   document.documentElement.lang = lang
   $('#tH1').textContent = t.title[0]; $('#tH2').textContent = t.title[1]
-  $('#tSub').textContent = t.sub; $('#bStartT').textContent = t.start; $('#bHow').textContent = t.how; $('#bLang').textContent = t.lang
+  $('#tSub').textContent = t.sub; $('#bStartT').textContent = t.start; $('#bHow').setAttribute('aria-label', t.how); $('#bLang').textContent = t.lang
   $('#bd1').textContent = t.board[0]; $('#bd2').textContent = t.board[1]; $('#bd3').textContent = t.board[2]
   $('#loadTxt').textContent = t.loading; $('#bAgain').textContent = t.again; $('#bPost').setAttribute('aria-label', t.post)
   $('#howH').textContent = t.howH; $('#howBody').innerHTML = t.howList.map(s => `<li>${s}</li>`).join(''); $('#howClose').textContent = t.close

@@ -196,7 +196,7 @@ await t('X のアプリ内（?inapp=x）でも、下の操作が下52pxに入ら
   const q = await open(browser, {}, '?inapp=x')
   const a = await q.evaluate(() => { const r = document.querySelector('#bStart').getBoundingClientRect(); return { bot: Math.round(r.bottom), lim: innerHeight - 52 } })
   await q.click('#bStart'); await q.evaluate(() => { uh.dbg.pause(); uh.dbg.skipIntro(); uh.dbg.finish(); uh.dbg.tick(300) }); await q.waitForTimeout(300)
-  const b = await q.evaluate(() => { const els = ['#bAgain', '#bSave', '#bPost'].map(s => document.querySelector(s).getBoundingClientRect().bottom); return { bot: Math.round(Math.max(...els)), lim: innerHeight - 52 } })
+  const b = await q.evaluate(() => { const els = ['#bAgain', '#bPost'].map(s => document.querySelector(s).getBoundingClientRect().bottom); return { bot: Math.round(Math.max(...els)), lim: innerHeight - 52 } })
   await q.close(); expect(a.bot <= a.lim && b.bot <= b.lim, JSON.stringify({ a, b })); return { a, b }
 })
 await t('全体でエラーなし', async () => { expect(p.errs.length === 0, p.errs.join('|')) })

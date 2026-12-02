@@ -7,8 +7,23 @@ const D = UH_DATA, U = D.M
 const $ = s => document.querySelector(s)
 const on = (s, f) => $(s).addEventListener('click', f)
 const isJa = () => (navigator.language || 'ja').toLowerCase().startsWith('ja')
+// 言語: ?lang=ko などで固定して開ける。無ければ保存値、無ければ端末の言語（2026-12-02 韓国語版）
+const LANGS = ['ja', 'en', 'ko'], LANG_LABEL = { ja: 'JA', en: 'EN', ko: '한국' }
+const devLang = () => (n => n.startsWith('ja') ? 'ja' : n.startsWith('ko') ? 'ko' : 'en')((navigator.language || 'ja').toLowerCase())
 let lang = 'ja'
-try { lang = localStorage.getItem('uh_lang') || (isJa() ? 'ja' : 'en') } catch (e) { lang = isJa() ? 'ja' : 'en' }
+try { const q = (new URLSearchParams(location.search).get('lang') || '').slice(0, 2), s = localStorage.getItem('uh_lang'); lang = LANGS.includes(q) ? q : LANGS.includes(s) ? s : devLang() } catch (e) { lang = devLang() }
+const S3 = (ja, en, ko) => lang === 'ja' ? ja : lang === 'ko' ? ko : en
+// 言語: ボタンで3つの一覧を開いて選ぶ。外を押すと閉じ、その1回は下に通さない（2026-12-02）
+const LANG_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;margin-right:4px;fill:none;stroke:currentColor;stroke-width:2;flex:none;vertical-align:middle"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>'
+function langMenu(open) { const m = document.getElementById('langMenu'), b = document.getElementById('bLang'); m.hidden = !open; b.setAttribute('aria-expanded', String(open)); if (!open) return; const r = b.getBoundingClientRect(), mh = m.offsetHeight, mw = m.offsetWidth; let top = r.bottom + 6; if (top + mh > innerHeight - 4) top = Math.max(4, r.top - mh - 6); m.style.top = Math.round(top) + 'px'; if (r.right - mw < 4) { m.style.left = Math.round(Math.max(4, r.left)) + 'px'; m.style.right = 'auto' } else { m.style.right = Math.max(4, Math.round(innerWidth - r.right)) + 'px'; m.style.left = 'auto' } }
+function langButton() { document.getElementById('bLang').innerHTML = LANG_ICON + LANG_LABEL[lang]; document.querySelectorAll('#langMenu [data-l]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.l === lang))) }
+function bindLangMenu(pick) {
+  document.getElementById('bLang').addEventListener('click', e => { e.stopPropagation(); langMenu(document.getElementById('langMenu').hidden) })
+  document.querySelectorAll('#langMenu [data-l]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); langMenu(false); pick(b.dataset.l) }))
+  const shut = e => { const m = document.getElementById('langMenu'); if (m.hidden || e.target.closest('#langMenu,#bLang')) return; if (e.type === 'click') langMenu(false); e.preventDefault(); e.stopPropagation() }
+  for (const ev of ['pointerdown', 'mousedown', 'touchstart', 'click']) document.addEventListener(ev, shut, { capture: true, passive: false })
+}
+
 const T = () => D.TXT[lang]
 
 // ---- 乱数（種を固定できる。遊びの乱数と街の乱数を分ける） ----
@@ -473,9 +488,9 @@ function drawBuilding(c, b) {
     }
   } else { c.fillStyle = 'rgba(255,220,150,.35)'; for (let r = 0; r < 30; r++) for (let q = 0; q < 6; q++) if (hash(r * 11 + q) < 0.3) c.fillRect(X0 + 14 * S + q * 30 * S, Y + 20 * S + r * 36 * S, 16 * S, 20 * S) }
   // 看板（縦の袖看板）
-  const sg = b.kind === 'station' ? { ja: '駅', en: 'STATION' } : b.kind === 'home' ? { ja: '我が家', en: 'HOME' } : k.sign
+  const sg = b.kind === 'station' ? { ja: '駅', en: 'STATION', ko: '역' } : b.kind === 'home' ? { ja: '我が家', en: 'HOME', ko: '우리집' } : k.sign
   if (sg) {
-    const txt = sg[lang], vert = lang === 'ja'
+    const txt = sg[lang], vert = lang !== 'en'
     const sw = (vert ? 30 : 22 + txt.length * 9) * S, shh = (vert ? 24 + [...txt].length * 22 : 30) * S
     const gx = X0 + 18 * S, gy = Y + 40 * S
     c.fillStyle = b.kind === 'station' || b.kind === 'home' ? '#f4f6f8' : (k.signCol || '#c8322a')
@@ -483,9 +498,9 @@ function drawBuilding(c, b) {
     c.fillRect(gx, gy, sw, shh); c.shadowBlur = 0
     c.strokeStyle = INK; c.lineWidth = 2; c.strokeRect(gx, gy, sw, shh)
     c.fillStyle = b.kind === 'station' || b.kind === 'home' ? '#1a2a4a' : '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'
-    c.font = `900 ${Math.round(18 * S)}px "Zen Kaku Gothic New",sans-serif`
+    c.font = `900 ${Math.round(18 * S)}px "Zen Kaku Gothic New","Gothic A1",sans-serif`
     if (vert) [...txt].forEach((ch, j) => c.fillText(ch, gx + sw / 2, gy + 22 * S + j * 22 * S))
-    else { c.font = `900 ${Math.round(14 * S)}px "Zen Kaku Gothic New",sans-serif`; c.fillText(txt, gx + sw / 2, gy + shh / 2) }
+    else { c.font = `900 ${Math.round(14 * S)}px "Zen Kaku Gothic New","Gothic A1",sans-serif`; c.fillText(txt, gx + sw / 2, gy + shh / 2) }
   }
   if (b.kind === 'home') {
     // 家の屋根の三角と窓の明かり
@@ -609,7 +624,7 @@ function drawProp(c, b, pr) {
   } else if (pr.t === 'sign') {
     // 駅の屋上の発車標
     c.fillStyle = '#111'; c.fillRect(X - 50 * S, yb - 70 * S, 100 * S, 30 * S); c.strokeRect(X - 50 * S, yb - 70 * S, 100 * S, 30 * S)
-    c.fillStyle = '#ff9a2a'; c.font = `${Math.round(13 * S)}px "DotGothic16",monospace`; c.textAlign = 'center'; c.textBaseline = 'middle'
+    c.fillStyle = '#ff9a2a'; c.font = `${Math.round(13 * S)}px "DotGothic16","Nanum Gothic Coding",monospace`; c.textAlign = 'center'; c.textBaseline = 'middle'
     c.fillText(T().board[0] + ' ' + T().board[1], X, yb - 55 * S)
     c.beginPath(); c.moveTo(X - 40 * S, yb - 40 * S); c.lineTo(X - 40 * S, yb); c.moveTo(X + 40 * S, yb - 40 * S); c.lineTo(X + 40 * S, yb); c.stroke()
   }
@@ -871,11 +886,12 @@ function applyLang() {
   const t = T()
   document.documentElement.lang = lang
   $('#tH1').textContent = t.title[0]; $('#tH2').textContent = t.title[1]
-  $('#tSub').textContent = t.sub; $('#bStartT').textContent = t.start; $('#bHow').setAttribute('aria-label', t.how); $('#bLang').textContent = t.lang
+  $('#tSub').textContent = t.sub; $('#bStartT').textContent = t.start; $('#bHow').setAttribute('aria-label', t.how); langButton()
+  if (lang === 'ko' && document.fonts && document.fonts.load) ['900 20px "Gothic A1"', '700 20px "Nanum Gothic Coding"'].forEach(f => document.fonts.load(f, '가').catch(() => {}))
   $('#bd1').textContent = t.board[0]; $('#bd2').textContent = t.board[1]; $('#bd3').textContent = t.board[2]
   $('#loadTxt').textContent = t.loading; $('#bAgain').textContent = t.again; $('#bPost').setAttribute('aria-label', t.post)
   $('#howH').textContent = t.howH; $('#howBody').innerHTML = t.howList.map(s => `<li>${s}</li>`).join(''); $('#howClose').textContent = t.close
-  $('#howCred').textContent = lang === 'ja' ? '音: Kenney / rubberduck / artisticdude / pickentcode / Caesar / IgnasD / Kerzoven ほか（CC0・パブリックドメイン）' : 'Sound: Kenney / rubberduck / artisticdude / pickentcode / Caesar / IgnasD / Kerzoven and others (CC0 / public domain)'
+  $('#howCred').textContent = lang === 'ko' ? '소리: Kenney / rubberduck / artisticdude / pickentcode / Caesar / IgnasD / Kerzoven 외 (CC0·퍼블릭 도메인)' : lang === 'ja' ? '音: Kenney / rubberduck / artisticdude / pickentcode / Caesar / IgnasD / Kerzoven ほか（CC0・パブリックドメイン）' : 'Sound: Kenney / rubberduck / artisticdude / pickentcode / Caesar / IgnasD / Kerzoven and others (CC0 / public domain)'
   $('#hL0').textContent = t.toHome
   const fine = matchMedia('(hover:hover) and (pointer:fine)').matches
   $('#tutT').textContent = fine ? t.tutM : t.tutT
@@ -887,7 +903,7 @@ function applyLang() {
 function setMuteIcons() { for (const s of ['#bMute', '#bMute2']) { const el = $(s); el.querySelector('.wave').style.display = muted ? 'none' : ''; el.querySelector('.x').style.display = muted ? '' : 'none' } }
 function toggleMute() { muted = !muted; Snd.setMute(muted); try { localStorage.setItem('uh_mute', muted ? '1' : '0') } catch (e) {} setMuteIcons() }
 on('#bMute', () => { Snd.init(); toggleMute() }); on('#bMute2', () => { Snd.init(); toggleMute() })
-on('#bLang', () => { lang = lang === 'ja' ? 'en' : 'ja'; try { localStorage.setItem('uh_lang', lang) } catch (e) {} applyLang() })
+bindLangMenu(l => { lang = l; try { localStorage.setItem('uh_lang', lang) } catch (e) {} applyLang() })
 on('#bHow', () => { sfx('click', { vol: 0.5 }); $('#how').hidden = false })
 on('#howClose', () => { $('#how').hidden = true })
 $('#how').addEventListener('click', e => { if (e.target.id === 'how') $('#how').hidden = true })
@@ -926,11 +942,11 @@ function drawCard(c, Wc, Hc) {
   // ロック画面（雨の夜の窓）
   const g = c.createLinearGradient(0, 0, 0, Hc); g.addColorStop(0, '#141a2c'); g.addColorStop(1, '#3a2e3e'); c.fillStyle = g; c.fillRect(0, 0, Wc, Hc)
   for (let i = 0; i < 90; i++) { const x = hash(i) * Wc, y = hash(i * 3) * Hc, r = 3 + hash(i * 7) * 9; c.fillStyle = 'rgba(200,215,240,.13)'; c.beginPath(); c.ellipse(x, y, r * 0.8, r, 0, 0, 7); c.fill(); c.fillStyle = 'rgba(255,255,255,.2)'; c.beginPath(); c.arc(x - r * 0.25, y - r * 0.3, r * 0.25, 0, 7); c.fill() }
-  const F = (wt, px) => `${wt} ${px}px "Zen Kaku Gothic New","Hiragino Sans",sans-serif`
+  const F = (wt, px) => `${wt} ${px}px "Zen Kaku Gothic New","Gothic A1","Hiragino Sans","Apple SD Gothic Neo",sans-serif`
   c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillStyle = '#f4f6fa'
   const mins = 42 + Math.floor((res.t || 0) / 60) + 6
   const hh = 0 + Math.floor(mins / 60), mm = mins % 60
-  c.font = F(500, 34); c.fillText(lang === 'ja' ? '11月14日 土曜日' : 'Saturday, November 14', Wc / 2, 120)
+  c.font = F(500, 34); c.fillText(S3('11月14日 土曜日', 'Saturday, November 14', '11월 14일 토요일'), Wc / 2, 120)
   c.font = F(700, 170); c.fillText(`${hh}:${String(mm).padStart(2, '0')}`, Wc / 2, 300)
   // 通知
   const nx = 70, ny = 360, nw = Wc - 140, nh = 210
@@ -938,7 +954,7 @@ function drawCard(c, Wc, Hc) {
   c.fillStyle = '#3a8a5a'; rrect(c, nx + 34, ny + 34, 64, 64, 16); c.fill()
   c.fillStyle = '#fff'; c.beginPath(); c.ellipse(nx + 66, ny + 64, 20, 16, 0, 0, 7); c.fill(); c.beginPath(); c.moveTo(nx + 54, ny + 74); c.lineTo(nx + 50, ny + 86); c.lineTo(nx + 64, ny + 78); c.fill()
   c.textAlign = 'left'; c.fillStyle = '#1a1c22'; c.font = F(700, 38); c.fillText(t.resFrom, nx + 122, ny + 78)
-  c.fillStyle = '#6a6e78'; c.font = F(500, 30); c.textAlign = 'right'; c.fillText(lang === 'ja' ? '今' : 'now', nx + nw - 36, ny + 76)
+  c.fillStyle = '#6a6e78'; c.font = F(500, 30); c.textAlign = 'right'; c.fillText(S3('今', 'now', '지금'), nx + nw - 36, ny + 76)
   c.textAlign = 'left'; c.fillStyle = '#1a1c22'; c.font = F(700, 44)
   const line = lineOf(res)[lang], ls = wrap(c, line, nw - 80)
   ls.slice(0, 2).forEach((l, i) => c.fillText(l, nx + 40, ny + 146 + i * 54))
@@ -1001,7 +1017,7 @@ async function boot() {
   const list = ['snd/swish1.mp3', 'snd/crinkle1.mp3', 'snd/step1.mp3', 'snd/land1.mp3', 'snd/hard1.mp3', 'snd/click.mp3', 'snd/amb_rain.mp3']
   let done = 0; const total = list.length + 1, bar = $('#loadBar i')
   const tick = () => { done++; bar.style.width = Math.round(done / total * 100) + '%' }
-  const font = (document.fonts ? Promise.all([document.fonts.load('900 20px "Zen Kaku Gothic New"', '終電逃した傘で飛んで帰る駅'), document.fonts.load('400 20px "DotGothic16"', '終電0:42発車しました')]) : Promise.resolve()).catch(() => {}).then(tick)
+  const font = (document.fonts ? Promise.all([document.fonts.load('900 20px "Zen Kaku Gothic New"', '終電逃した傘で飛んで帰る駅'), document.fonts.load('400 20px "DotGothic16"', '終電0:42発車しました'), ...(lang === 'ko' ? [document.fonts.load('900 20px "Gothic A1"', '막차'), document.fonts.load('700 20px "Nanum Gothic Coding"', '막차')] : [])]) : Promise.resolve()).catch(() => {}).then(tick)
   const snds = list.map(u => fetch(u).then(r => r.arrayBuffer()).catch(() => {}).then(tick))
   await Promise.race([Promise.all([font, ...snds]), new Promise(r => setTimeout(r, 12000))])
   const l = $('#loading'); l.style.opacity = '0'; setTimeout(() => { l.style.display = 'none' }, 380)
